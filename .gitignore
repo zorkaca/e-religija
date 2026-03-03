@@ -1,4 +1,48 @@
+# Visual Studio workspace metadata
 .vs/
 **/.vs/
+*.suo
+*.user
+*.userosscache
+*.rsuser
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
 **/bin/
 **/obj/
+artifacts/
+publish/
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+!**/packages/build/
+
+# Test and coverage outputs
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# IDE/tooling caches
+.idea/
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user
+
+# Logs
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
