@@ -1,0 +1,212 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\EPop\\backend\\EReligija.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:helpers\\jwthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:services\\appointmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\ereligija.api.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:ereligija.api.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\controllers\\religiousobjectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:controllers\\religiousobjectscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\controllers\\religionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:controllers\\religionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\controllers\\appointmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:controllers\\appointmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|d:\\epop\\backend\\ereligija.api\\migrations\\20260224143144_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A3F2C1D4-5B6E-4A7F-8C9D-0E1F2A3B4C5D}|EReligija.API.csproj|solutionrelative:migrations\\20260224143144_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "Services\\AuthService.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Services\\AuthService.cs",
+              "RelativeToolTip": "Services\\AuthService.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAuwEMAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-03T07:51:00.676Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-03T07:49:43.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EReligija.API",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\EReligija.API.csproj",
+              "RelativeDocumentMoniker": "EReligija.API.csproj",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\EReligija.API.csproj",
+              "RelativeToolTip": "EReligija.API.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-03T07:49:42.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "JwtHelper.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Helpers\\JwtHelper.cs",
+              "RelativeDocumentMoniker": "Helpers\\JwtHelper.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Helpers\\JwtHelper.cs",
+              "RelativeToolTip": "Helpers\\JwtHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwCQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-03T07:45:17.521Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAIwCcAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T10:42:16.651Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AppointmentService.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Services\\AppointmentService.cs",
+              "RelativeDocumentMoniker": "Services\\AppointmentService.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Services\\AppointmentService.cs",
+              "RelativeToolTip": "Services\\AppointmentService.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAawHAAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T09:36:01.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ReligiousObjectsController.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Controllers\\ReligiousObjectsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReligiousObjectsController.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Controllers\\ReligiousObjectsController.cs",
+              "RelativeToolTip": "Controllers\\ReligiousObjectsController.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAmwHEAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T09:35:33.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-24T14:31:08.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-24T14:31:10.937Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AppointmentsController.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Controllers\\AppointmentsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AppointmentsController.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Controllers\\AppointmentsController.cs",
+              "RelativeToolTip": "Controllers\\AppointmentsController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T11:15:46.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ReligionsController.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Controllers\\ReligionsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ReligionsController.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Controllers\\ReligionsController.cs",
+              "RelativeToolTip": "Controllers\\ReligionsController.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-25T11:15:57.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "20260224143144_InitialCreate.cs",
+              "DocumentMoniker": "D:\\EPop\\backend\\EReligija.API\\Migrations\\20260224143144_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260224143144_InitialCreate.cs",
+              "ToolTip": "D:\\EPop\\backend\\EReligija.API\\Migrations\\20260224143144_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260224143144_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-24T14:31:44.89Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
