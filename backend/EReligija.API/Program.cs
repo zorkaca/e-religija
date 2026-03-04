@@ -1,5 +1,6 @@
 using EReligija.API.Data;
 using EReligija.API.Helpers;
+using EReligija.API.Repositories;
 using EReligija.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -42,6 +43,12 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<JwtHelper>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+builder.Services.AddScoped<IReligionRepository, ReligionRepository>();
+builder.Services.AddScoped<IReligiousObjectRepository, ReligiousObjectRepository>();
+builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IReligionService, ReligionService>();
+builder.Services.AddScoped<IReligiousObjectService, ReligiousObjectService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
