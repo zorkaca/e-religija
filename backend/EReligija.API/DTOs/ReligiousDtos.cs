@@ -82,3 +82,21 @@ public class UpdateUserRoleDto
     public UserRole Role { get; set; }
     public int? ReligiousObjectId { get; set; }
 }
+
+public class AppointmentByReligionDto
+{
+    public string Religion { get; set; } = string.Empty;
+    public int Count { get; set; }
+}
+
+public class AdminStatsDto
+{
+    public int TotalUsers { get; set; }
+    public int TotalClergy { get; set; }
+    public int TotalObjects { get; set; }
+    public int TotalAppointments { get; set; }
+    public int PendingAppointments { get; set; }
+    public int ApprovedAppointments { get; set; }
+    public int RejectedAppointments { get; set; }
+    public List<AppointmentByReligionDto> AppointmentsByReligion { get; set; } = new();
+}
