@@ -8,7 +8,7 @@ public class CreateAppointmentDto
     public int CeremonyTypeId { get; set; }
     public DateTime RequestedDate { get; set; }
     public string RequestedTime { get; set; } = string.Empty;
-    public string Notes { get; set; } = string.Empty;
+    public string? Notes { get; set; }
 }
 
 public class AppointmentDto

@@ -6,6 +6,10 @@ namespace EReligija.API.Data;
 public static class DataSeeder
 {
     private const string DefaultClergyPassword = "Clergy123!";
+    private const string FerhadijaAddress = "Kralja Petra I Karađorđevića, 78000";
+    private const string FerhadijaCity = "Banja Luka";
+    private const double FerhadijaLatitude = 44.767498;
+    private const double FerhadijaLongitude = 17.187218;
 
     public static async Task SeedAsync(AppDbContext context)
     {
@@ -117,7 +121,7 @@ public static class DataSeeder
                 new() { Name = "Crkva Svetog Ante", Address = "Franjina 1", City = "Sarajevo", ObjectType = ReligiousObjectType.CatholicChurch, WorkingHours = "07:00 - 20:00", ReligionId = katId, Description = "Franjevačka crkva u centru Sarajeva", PhoneNumber = "+387 33 300 300", Email = "sveti.ante@ereligija.ba", Latitude = 43.859000, Longitude = 18.425000 },
                 new() { Name = "Katedrala Srca Isusova", Address = "Ferhadija 2", City = "Sarajevo", ObjectType = ReligiousObjectType.CatholicChurch, WorkingHours = "07:00 - 19:00", ReligionId = katId, Description = "Rimokatolička katedrala", PhoneNumber = "+387 33 400 400", Email = "katedrala@ereligija.ba", Latitude = 43.859300, Longitude = 18.423300 },
                 new() { Name = "Begova džamija", Address = "Sarači 8", City = "Sarajevo", ObjectType = ReligiousObjectType.Mosque, WorkingHours = "05:00 - 22:00", ReligionId = islId, Description = "Najpoznatija džamija u BiH", PhoneNumber = "+387 33 500 500", Email = "begova@ereligija.ba", Latitude = 43.859200, Longitude = 18.429200 },
-                new() { Name = "Džamija Ferhat-paše Sokolovića", Address = "Ferhadija 1", City = "Banja Luka", ObjectType = ReligiousObjectType.Mosque, WorkingHours = "05:00 - 21:00", ReligionId = islId, Description = "Historijska džamija u Banja Luci", PhoneNumber = "+387 51 600 600", Email = "ferhatpasa@ereligija.ba", Latitude = 44.767600, Longitude = 17.189900 },
+                new() { Name = "Džamija Ferhat-paše Sokolovića", Address = FerhadijaAddress, City = FerhadijaCity, ObjectType = ReligiousObjectType.Mosque, WorkingHours = "05:00 - 21:00", ReligionId = islId, Description = "Historijska džamija Ferhadija u Banja Luci", PhoneNumber = "+387 51 600 600", Email = "ferhatpasa@ereligija.ba", Latitude = FerhadijaLatitude, Longitude = FerhadijaLongitude },
                 new() { Name = "Mesdžid Kovači", Address = "Kovači 1", City = "Sarajevo", ObjectType = ReligiousObjectType.Mesdzhid, WorkingHours = "06:00 - 20:00", ReligionId = islId, Description = "Lokalni mesdžid u Kovačima", PhoneNumber = "+387 33 700 700", Email = "kovaci@ereligija.ba", Latitude = 43.860300, Longitude = 18.433300 },
             };
             await context.ReligiousObjects.AddRangeAsync(objects);
@@ -125,6 +129,7 @@ public static class DataSeeder
         }
 
         await EnrichReligiousObjectsAsync(context);
+        await ApplyLocationPatchesAsync(context);
         await SeedClergyUsersAsync(context);
     }
 
@@ -172,7 +177,7 @@ public static class DataSeeder
             ["Crkva Svetog Ante"] = ("sveti.ante@ereligija.ba", 43.859000, 18.425000),
             ["Katedrala Srca Isusova"] = ("katedrala@ereligija.ba", 43.859300, 18.423300),
             ["Begova džamija"] = ("begova@ereligija.ba", 43.859200, 18.429200),
-            ["Džamija Ferhat-paše Sokolovića"] = ("ferhatpasa@ereligija.ba", 44.767600, 17.189900),
+            ["Džamija Ferhat-paše Sokolovića"] = ("ferhatpasa@ereligija.ba", FerhadijaLatitude, FerhadijaLongitude),
             ["Mesdžid Kovači"] = ("kovaci@ereligija.ba", 43.860300, 18.433300),
         };
 
@@ -206,31 +211,86 @@ public static class DataSeeder
         }
     }
 
-    private static async Task SeedClergyUsersAsync(AppDbContext context)
+    private static async Task ApplyLocationPatchesAsync(AppDbContext context)
     {
-        if (await context.Users.AnyAsync(u => u.Role == UserRole.Clergy))
+        var ferhadija = await context.ReligiousObjects
+            .FirstOrDefaultAsync(o => o.Name == "Džamija Ferhat-paše Sokolovića");
+
+        if (ferhadija == null)
         {
-            await LinkClergyToObjectsAsync(context);
             return;
         }
 
+        ferhadija.Address = FerhadijaAddress;
+        ferhadija.City = FerhadijaCity;
+        ferhadija.Latitude = FerhadijaLatitude;
+        ferhadija.Longitude = FerhadijaLongitude;
+
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedClergyUsersAsync(AppDbContext context)
+    {
         var pravId = (await context.Religions.FirstAsync(r => r.Code == "pravoslavlje")).Id;
         var katId = (await context.Religions.FirstAsync(r => r.Code == "katolicanstvo")).Id;
         var islId = (await context.Religions.FirstAsync(r => r.Code == "islam")).Id;
 
-        var clergyUsers = new List<User>
+        var clergyDefinitions = new (string FirstName, string LastName, string Email, string Phone, int ReligionId)[]
         {
-            new() { FirstName = "Petar", LastName = "Popović", Email = "pop.saborni@ereligija.ba", PhoneNumber = "+387 33 100 101", Role = UserRole.Clergy, ReligionId = pravId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Vasilije", LastName = "Mitrović", Email = "pop.tvrdos@ereligija.ba", PhoneNumber = "+387 59 200 201", Role = UserRole.Clergy, ReligionId = pravId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Ante", LastName = "Babić", Email = "pop.ante@ereligija.ba", PhoneNumber = "+387 33 300 301", Role = UserRole.Clergy, ReligionId = katId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Marko", LastName = "Kovač", Email = "pop.katedrala@ereligija.ba", PhoneNumber = "+387 33 400 401", Role = UserRole.Clergy, ReligionId = katId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Ahmed", LastName = "Hadžić", Email = "imam.begova@ereligija.ba", PhoneNumber = "+387 33 500 501", Role = UserRole.Clergy, ReligionId = islId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Emir", LastName = "Salihović", Email = "imam.ferhat@ereligija.ba", PhoneNumber = "+387 51 600 601", Role = UserRole.Clergy, ReligionId = islId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
-            new() { FirstName = "Harun", LastName = "Imamović", Email = "imam.kovaci@ereligija.ba", PhoneNumber = "+387 33 700 701", Role = UserRole.Clergy, ReligionId = islId, PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword) },
+            ("Petar", "Popović", "pop.saborni@ereligija.ba", "+387 33 100 101", pravId),
+            ("Vasilije", "Mitrović", "pop.tvrdos@ereligija.ba", "+387 59 200 201", pravId),
+            ("Ante", "Babić", "pop.ante@ereligija.ba", "+387 33 300 301", katId),
+            ("Marko", "Kovač", "pop.katedrala@ereligija.ba", "+387 33 400 401", katId),
+            ("Ahmed", "Hadžić", "imam.begova@ereligija.ba", "+387 33 500 501", islId),
+            ("Emir", "Salihović", "imam.ferhat@ereligija.ba", "+387 51 600 601", islId),
+            ("Harun", "Imamović", "imam.kovaci@ereligija.ba", "+387 33 700 701", islId),
         };
 
-        await context.Users.AddRangeAsync(clergyUsers);
-        await context.SaveChangesAsync();
+        var changed = false;
+
+        foreach (var clergy in clergyDefinitions)
+        {
+            var existing = await context.Users.FirstOrDefaultAsync(u => u.Email == clergy.Email);
+            if (existing == null)
+            {
+                await context.Users.AddAsync(new User
+                {
+                    FirstName = clergy.FirstName,
+                    LastName = clergy.LastName,
+                    Email = clergy.Email,
+                    PhoneNumber = clergy.Phone,
+                    Role = UserRole.Clergy,
+                    ReligionId = clergy.ReligionId,
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(DefaultClergyPassword)
+                });
+                changed = true;
+                continue;
+            }
+
+            if (existing.Role != UserRole.Clergy)
+            {
+                existing.Role = UserRole.Clergy;
+                changed = true;
+            }
+
+            if (existing.ReligionId != clergy.ReligionId)
+            {
+                existing.ReligionId = clergy.ReligionId;
+                changed = true;
+            }
+
+            if (string.IsNullOrWhiteSpace(existing.PhoneNumber))
+            {
+                existing.PhoneNumber = clergy.Phone;
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            await context.SaveChangesAsync();
+        }
+
         await LinkClergyToObjectsAsync(context);
     }
 
@@ -238,13 +298,13 @@ public static class DataSeeder
     {
         var links = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            ["Saborni hram Hristovog Vaskrsenja"] = "pop.saborni@ereligija.ba",
-            ["Manastir Tvrdoš"] = "pop.tvrdos@ereligija.ba",
-            ["Crkva Svetog Ante"] = "pop.ante@ereligija.ba",
-            ["Katedrala Srca Isusova"] = "pop.katedrala@ereligija.ba",
-            ["Begova džamija"] = "imam.begova@ereligija.ba",
-            ["Džamija Ferhat-paše Sokolovića"] = "imam.ferhat@ereligija.ba",
-            ["Mesdžid Kovači"] = "imam.kovaci@ereligija.ba",
+            ["saborni@ereligija.ba"] = "pop.saborni@ereligija.ba",
+            ["tvrdos@ereligija.ba"] = "pop.tvrdos@ereligija.ba",
+            ["sveti.ante@ereligija.ba"] = "pop.ante@ereligija.ba",
+            ["katedrala@ereligija.ba"] = "pop.katedrala@ereligija.ba",
+            ["begova@ereligija.ba"] = "imam.begova@ereligija.ba",
+            ["ferhatpasa@ereligija.ba"] = "imam.ferhat@ereligija.ba",
+            ["kovaci@ereligija.ba"] = "imam.kovaci@ereligija.ba",
         };
 
         var clergyUsers = await context.Users
@@ -256,7 +316,8 @@ public static class DataSeeder
 
         foreach (var obj in objects)
         {
-            if (!links.TryGetValue(obj.Name, out var clergyEmail))
+            if (string.IsNullOrWhiteSpace(obj.Email) ||
+                !links.TryGetValue(obj.Email.Trim(), out var clergyEmail))
             {
                 continue;
             }

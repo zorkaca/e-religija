@@ -68,7 +68,7 @@ public class AppointmentService : IAppointmentService
             CeremonyTypeId = dto.CeremonyTypeId,
             RequestedDate = dto.RequestedDate,
             RequestedTime = dto.RequestedTime,
-            Notes = dto.Notes,
+            Notes = dto.Notes ?? string.Empty,
             Status = AppointmentStatus.Pending
         };
 
