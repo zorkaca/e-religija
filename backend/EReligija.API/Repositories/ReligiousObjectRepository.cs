@@ -52,7 +52,7 @@ public class ReligiousObjectRepository : IReligiousObjectRepository
             .Include(ro => ro.Religion)
             .Include(ro => ro.Clergyperson)
             .AsNoTracking()
-            .FirstOrDefaultAsync(ro => ro.Id == id);
+            .FirstOrDefaultAsync(ro => ro.Id == id && ro.IsActive);
     }
 
     public Task<ReligiousObject?> GetByIdForUpdateAsync(int id)
