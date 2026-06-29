@@ -1,5 +1,6 @@
 using EReligija.API.Data;
 using EReligija.API.DTOs;
+using EReligija.API.Helpers;
 using EReligija.API.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,14 +20,47 @@ public interface IAppointmentService
 public class AppointmentService : IAppointmentService
 {
     private readonly AppDbContext _db;
+    private readonly IEmailNotificationService _emailNotificationService;
 
-    public AppointmentService(AppDbContext db)
+    public AppointmentService(AppDbContext db, IEmailNotificationService emailNotificationService)
     {
         _db = db;
+        _emailNotificationService = emailNotificationService;
     }
 
     public async Task<AppointmentDto> CreateAsync(int userId, CreateAppointmentDto dto)
     {
+        var religiousObject = await _db.ReligiousObjects
+            .Include(ro => ro.Clergyperson)
+            .FirstOrDefaultAsync(ro => ro.Id == dto.ReligiousObjectId && ro.IsActive);
+
+        if (religiousObject == null)
+        {
+            throw new InvalidOperationException("Vjerski objekat nije pronađen ili nije aktivan.");
+        }
+
+        var ceremonyType = await _db.CeremonyTypes.FindAsync(dto.CeremonyTypeId);
+        if (ceremonyType == null)
+        {
+            throw new InvalidOperationException("Tip obreda nije pronađen.");
+        }
+
+        var availability = await CheckAvailabilityAsync(new AvailabilityCheckDto
+        {
+            ReligiousObjectId = dto.ReligiousObjectId,
+            CeremonyTypeId = dto.CeremonyTypeId,
+            Date = dto.RequestedDate,
+            Time = dto.RequestedTime
+        });
+
+        if (!availability.IsAvailable)
+        {
+            throw new InvalidOperationException(availability.Message);
+        }
+
+        var requester = await _db.Users.FindAsync(userId)
+            ?? throw new InvalidOperationException("Korisnik nije pronađen.");
+
         var appointment = new Appointment
         {
             UserId = userId,
@@ -34,12 +68,18 @@ public class AppointmentService : IAppointmentService
             CeremonyTypeId = dto.CeremonyTypeId,
             RequestedDate = dto.RequestedDate,
             RequestedTime = dto.RequestedTime,
-            Notes = dto.Notes,
+            Notes = dto.Notes ?? string.Empty,
             Status = AppointmentStatus.Pending
         };
 
         _db.Appointments.Add(appointment);
         await _db.SaveChangesAsync();
+
+        await _emailNotificationService.SendNewAppointmentNotificationAsync(
+            appointment,
+            requester,
+            religiousObject,
+            ceremonyType);
 
         return await GetByIdAsync(appointment.Id) ?? throw new Exception("Failed to retrieve appointment");
     }
@@ -100,17 +140,52 @@ public class AppointmentService : IAppointmentService
     {
         var ceremonyType = await _db.CeremonyTypes.FindAsync(dto.CeremonyTypeId);
         if (ceremonyType == null)
+        {
             return new AvailabilityResultDto { IsAvailable = false, Message = "Tip obreda nije pronađen." };
+        }
 
-        var conflicts = await _db.Appointments
+        var religiousObject = await _db.ReligiousObjects
+            .AsNoTracking()
+            .FirstOrDefaultAsync(ro => ro.Id == dto.ReligiousObjectId && ro.IsActive);
+
+        if (religiousObject == null)
+        {
+            return new AvailabilityResultDto { IsAvailable = false, Message = "Vjerski objekat nije pronađen ili nije aktivan." };
+        }
+
+        if (!SchedulingHelper.TryParseTime(dto.Time, out var requestedStart))
+        {
+            return new AvailabilityResultDto { IsAvailable = false, Message = "Termin nije u ispravnom formatu." };
+        }
+
+        if (!SchedulingHelper.IsWithinWorkingHours(dto.Time, religiousObject.WorkingHours))
+        {
+            var workingHoursSlots = SchedulingHelper.ResolveTimeSlots(religiousObject.WorkingHours);
+            return new AvailabilityResultDto
+            {
+                IsAvailable = false,
+                Message = $"Termin je izvan radnog vremena objekta ({religiousObject.WorkingHours}).",
+                SuggestedTimes = workingHoursSlots.Take(3).ToList()
+            };
+        }
+
+        var dayAppointments = await _db.Appointments
+            .Include(a => a.CeremonyType)
             .Where(a =>
                 a.ReligiousObjectId == dto.ReligiousObjectId &&
                 a.RequestedDate.Date == dto.Date.Date &&
-                a.RequestedTime == dto.Time &&
                 (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Approved))
-            .AnyAsync();
+            .ToListAsync();
 
-        if (!conflicts)
+        var hasConflict = dayAppointments.Any(existing =>
+            SchedulingHelper.TryParseTime(existing.RequestedTime, out var existingStart)
+            && SchedulingHelper.HasOverlap(
+                requestedStart,
+                ceremonyType.DurationMinutes,
+                existingStart,
+                existing.CeremonyType.DurationMinutes));
+
+        if (!hasConflict)
         {
             return new AvailabilityResultDto
             {
@@ -119,16 +194,25 @@ public class AppointmentService : IAppointmentService
             };
         }
 
-        var bookedTimes = await _db.Appointments
-            .Where(a =>
-                a.ReligiousObjectId == dto.ReligiousObjectId &&
-                a.RequestedDate.Date == dto.Date.Date &&
-                (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.Approved))
-            .Select(a => a.RequestedTime)
-            .ToListAsync();
+        var allSlots = SchedulingHelper.ResolveTimeSlots(religiousObject.WorkingHours);
+        var suggested = allSlots
+            .Where(slot =>
+            {
+                if (!SchedulingHelper.TryParseTime(slot, out var slotStart))
+                {
+                    return false;
+                }
 
-        var allSlots = new List<string> { "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00" };
-        var suggested = allSlots.Where(t => !bookedTimes.Contains(t)).Take(3).ToList();
+                return dayAppointments.All(existing =>
+                    !SchedulingHelper.TryParseTime(existing.RequestedTime, out var existingStart)
+                    || !SchedulingHelper.HasOverlap(
+                        slotStart,
+                        ceremonyType.DurationMinutes,
+                        existingStart,
+                        existing.CeremonyType.DurationMinutes));
+            })
+            .Take(3)
+            .ToList();
 
         return new AvailabilityResultDto
         {
@@ -147,7 +231,9 @@ public class AppointmentService : IAppointmentService
             .AsQueryable();
 
         if (status.HasValue)
+        {
             query = query.Where(a => a.Status == status.Value);
+        }
 
         var appointments = await query.OrderByDescending(a => a.CreatedAt).ToListAsync();
         return appointments.Select(MapToDto).ToList();
